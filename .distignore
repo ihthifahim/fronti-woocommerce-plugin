@@ -1,0 +1,16 @@
+# Left out of the zip WordPress installs (tar patterns)
+.git
+.github
+.gitignore
+.gitattributes
+.distignore
+bin
+tests
+vendor
+node_modules
+build
+composer.json
+composer.lock
+phpcs.xml.dist
+README.md
+.wp-env.json

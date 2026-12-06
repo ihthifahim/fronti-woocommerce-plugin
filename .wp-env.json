@@ -1,0 +1,13 @@
+{
+  "phpVersion": "8.2",
+  "plugins": [
+    ".",
+    "https://downloads.wordpress.org/plugin/woocommerce.zip"
+  ],
+  "mappings": {
+    "wp-content/mu-plugins": "./tests/e2e/mu-plugins"
+  },
+  "config": {
+    "FRONTI_API_URL": "https://fronti.test/api"
+  }
+}

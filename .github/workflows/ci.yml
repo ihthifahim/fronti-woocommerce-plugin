@@ -1,0 +1,37 @@
+# Every push and pull request: PHP's syntax check on the oldest and newest PHP we support, and
+# WordPress's coding standards (which include PHP 7.4 compatibility).
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-progress
+      - run: composer lint
+      - run: bin/build-zip.sh
+
+  # A real WordPress with the real WooCommerce, in Docker (wp-env), with Fronti's API stood in for
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y @wordpress/env start
+      - run: tests/e2e/run.sh
+      - if: failure()
+        run: npx -y @wordpress/env logs all --watch=false | tail -200
