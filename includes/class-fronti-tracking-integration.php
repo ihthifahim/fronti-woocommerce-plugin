@@ -40,6 +40,7 @@ class Fronti_Tracking_Integration extends WC_Integration {
 	 */
 	public function init_form_fields() {
 		$connected = Fronti_Tracking_Connection::is_connected();
+
 		$this->form_fields = array(
 			'status'      => array(
 				'title' => __( 'Status', 'fronti-tracking' ),
@@ -122,8 +123,10 @@ class Fronti_Tracking_Integration extends WC_Integration {
 	 * The page, with Connect (or Save and Disconnect) in place of WooCommerce's Save button.
 	 */
 	public function admin_options() {
-		$GLOBALS['hide_save_button'] = true; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WooCommerce's own switch for its Save button.
-		$connected                   = Fronti_Tracking_Connection::is_connected();
+		// WooCommerce's own switch for its Save button; this page has Connect and Disconnect instead.
+		$GLOBALS['hide_save_button'] = true; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
+		$connected = Fronti_Tracking_Connection::is_connected();
 		parent::admin_options();
 		?>
 		<p class="submit">
@@ -146,7 +149,8 @@ class Fronti_Tracking_Integration extends WC_Integration {
 	public function process_admin_options() {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- WooCommerce verifies its settings nonce before this runs.
 		$action = isset( $_POST['save'] ) ? sanitize_key( wp_unslash( $_POST['save'] ) ) : 'save';
-		$field  = function ( $name ) {
+
+		$field = function ( $name ) {
 			$key = $this->get_field_key( $name );
 			return isset( $_POST[ $key ] ) ? trim( sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) ) : '';
 		};

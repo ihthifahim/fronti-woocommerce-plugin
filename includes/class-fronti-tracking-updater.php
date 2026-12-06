@@ -45,6 +45,7 @@ class Fronti_Tracking_Updater {
 				'headers' => array( 'accept' => 'application/vnd.github+json' ),
 			)
 		);
+
 		$release = null;
 		if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
 			$json = json_decode( wp_remote_retrieve_body( $response ), true );

@@ -15,9 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Fronti_Tracking_Connection {
 
-	const OPTION     = 'fronti_tracking';
-	const CRON_HOOK  = 'fronti_tracking_daily_check';
-	const SETTINGS   = 'admin.php?page=wc-settings&tab=integration&section=fronti';
+	const OPTION    = 'fronti_tracking';
+	const CRON_HOOK = 'fronti_tracking_daily_check';
+	const SETTINGS  = 'admin.php?page=wc-settings&tab=integration&section=fronti';
 
 	/**
 	 * Hooks for the daily check, the plugins list link and the "not connected" notice.

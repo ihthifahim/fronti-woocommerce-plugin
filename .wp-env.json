@@ -1,8 +1,8 @@
 {
   "phpVersion": "8.2",
   "plugins": [
-    ".",
-    "https://downloads.wordpress.org/plugin/woocommerce.zip"
+    "https://downloads.wordpress.org/plugin/woocommerce.zip",
+    "."
   ],
   "mappings": {
     "wp-content/mu-plugins": "./tests/e2e/mu-plugins"

@@ -99,7 +99,8 @@ class Fronti_Tracking_Frontend {
 	 */
 	public static function page() {
 		$currency = get_woocommerce_currency();
-		$page     = array(
+
+		$page = array(
 			'currency'    => $currency,
 			'cart_events' => 'server',
 		);
@@ -140,7 +141,7 @@ class Fronti_Tracking_Frontend {
 			$order_id = isset( $wp->query_vars['order-received'] ) ? absint( $wp->query_vars['order-received'] ) : 0;
 			$order    = $order_id ? wc_get_order( $order_id ) : null;
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the order key in the address is the check.
-			$key = isset( $_GET['key'] ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : '';
+			$key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
 			// Only for the shopper who placed it: the order key in the address matches.
 			if ( $order && $key && hash_equals( $order->get_order_key(), $key ) ) {
 				$page = array_merge(
