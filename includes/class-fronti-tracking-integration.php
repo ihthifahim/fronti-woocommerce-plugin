@@ -154,6 +154,7 @@ class Fronti_Tracking_Integration extends WC_Integration {
 			$key = $this->get_field_key( $name );
 			return isset( $_POST[ $key ] ) ? trim( sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) ) : '';
 		};
+
 		$track_staff = isset( $_POST[ $this->get_field_key( 'track_staff' ) ] ) ? 'yes' : 'no';
 		// phpcs:enable
 

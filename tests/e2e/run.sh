@@ -20,7 +20,7 @@ echo "Setting up the store"
 wp rewrite structure '/%postname%/' --hard >/dev/null
 wp option update woocommerce_coming_soon no >/dev/null
 wp option update woocommerce_store_pages_only no >/dev/null
-PRODUCT=$(wp wc product create --user=admin --name='E2E Tee' --regular_price=25 --status=publish --porcelain | grep -Eo '^[0-9]+' | tail -1)
+PRODUCT=$(wp eval '$p = new WC_Product_Simple(); $p->set_name( "E2E Tee" ); $p->set_regular_price( "25" ); $p->set_status( "publish" ); echo "id:" . $p->save();' | grep -Eo 'id:[0-9]+' | cut -d: -f2)
 PRODUCT_URL=$(wp post url "$PRODUCT" | tr -d '\r')
 BASENAME=$(wp eval 'echo plugin_basename( FRONTI_TRACKING_FILE );' | tr -d '\r')
 echo "  product $PRODUCT at $PRODUCT_URL; plugin $BASENAME"

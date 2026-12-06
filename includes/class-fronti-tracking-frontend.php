@@ -104,6 +104,7 @@ class Fronti_Tracking_Frontend {
 			'currency'    => $currency,
 			'cart_events' => 'server',
 		);
+
 		$cart_total = function () {
 			return WC()->cart ? (string) WC()->cart->get_total( 'edit' ) : '';
 		};
