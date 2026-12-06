@@ -24,7 +24,7 @@ To test against another Fronti, set `define( 'FRONTI_API_URL', 'http://localhost
 ## Releasing
 
 1. Bump the version in three places: the `Version:` header and `FRONTI_TRACKING_VERSION` in `fronti-tracking.php`, and `Stable tag` in `readme.txt` (plus a changelog entry).
-2. Push a tag: `git tag v1.0.1 && git push origin v1.0.1`.
+2. On GitHub: **Actions → Release → Run workflow** (on `main`). Or push a tag: `git tag v1.0.1 && git push origin v1.0.1`.
 
 The release workflow checks the code, builds `fronti-tracking.zip` (`bin/build-zip.sh`) and publishes it as a GitHub release. Stores pick it up within 12 hours.
 

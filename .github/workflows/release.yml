@@ -1,10 +1,14 @@
-# Pushing a tag like v1.0.1 checks the code, builds fronti-tracking.zip and publishes it as a
-# GitHub release. WordPress sites see the update within 12 hours; Fronti links to
+# Publishes the plugin as a GitHub release with fronti-tracking.zip. Either:
+#   - Actions → Release → Run workflow (on main): releases the version in fronti-tracking.php,
+#     creating its tag (v1.0.1), or
+#   - push a tag like v1.0.1.
+# WordPress sites see the update within 12 hours; Fronti links to
 # releases/latest/download/fronti-tracking.zip, which is always the newest.
 name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,15 +23,31 @@ jobs:
           php-version: '8.3'
           tools: composer:v2
           coverage: none
+      - name: Which version
+        id: version
+        run: |
+          version=$(sed -n "s/^ \* Version: *//p" fronti-tracking.php | tr -d '[:space:]')
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then tag="$GITHUB_REF_NAME"; else tag="v$version"; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Not released already
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "${{ steps.version.outputs.tag }} is already released. Raise the version in fronti-tracking.php and readme.txt first." >&2
+            exit 1
+          fi
       - run: composer install --no-progress
       - run: composer lint
-      - run: bin/build-zip.sh "${GITHUB_REF_NAME}"
+      - run: bin/build-zip.sh "${{ steps.version.outputs.tag }}"
       - name: Release notes from the readme's changelog
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          awk -v v="= $version =" '$0==v{on=1;next} /^= /{on=0} on' readme.txt > build/notes.md
-          [ -s build/notes.md ] || echo "Fronti for WooCommerce $version" > build/notes.md
+          awk -v v="= ${{ steps.version.outputs.version }} =" '$0==v{on=1;next} /^= /{on=0} on' readme.txt > build/notes.md
+          [ -s build/notes.md ] || echo "Fronti for WooCommerce ${{ steps.version.outputs.version }}" > build/notes.md
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" build/fronti-tracking.zip --title "$GITHUB_REF_NAME" --notes-file build/notes.md
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" build/fronti-tracking.zip \
+            --target "$GITHUB_SHA" --title "${{ steps.version.outputs.tag }}" --notes-file build/notes.md
